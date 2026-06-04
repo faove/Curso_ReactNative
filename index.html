@@ -588,13 +588,14 @@ body::after {
             <img src="imagenes/logo_small_elantar.png" alt="Elantar">
         </div>
         <div class="step-indicator">
-            <span class="step-label">Paso <span id="currentStep">1</span> de 6</span>
+            <span class="step-label">Paso <span id="currentStep">1</span> de 7</span>
             <div class="step-dot active" data-step="0"></div>
             <div class="step-dot" data-step="1"></div>
             <div class="step-dot" data-step="2"></div>
             <div class="step-dot" data-step="3"></div>
             <div class="step-dot" data-step="4"></div>
             <div class="step-dot" data-step="5"></div>
+            <div class="step-dot" data-step="6"></div>
         </div>
     </header>
 
@@ -702,7 +703,7 @@ body::after {
                 </div>
                 <div class="step-item">
                     <div class="step-num">3</div>
-                    <span>Ejecutar con <code>npx expo start</code> y probar en emulador o dispositivo</span>
+                    <span>Personalizar el texto y los estilos en <code>App.js</code></span>
                 </div>
             </div>
             <div class="code-block">
@@ -719,6 +720,42 @@ body::after {
             </div>
         </section>
 
+        <!-- Paso 7: Expo Go -->
+        <section class="slide" data-slide="6">
+            <h2>Ejecutarla en Expo Go</h2>
+            <p class="lead">Probamos la app en un dispositivo real sin compilar: Expo Go actúa como contenedor de desarrollo.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Instalar <strong>Expo Go</strong> desde Google Play (Android) o App Store (iOS)</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>En la terminal del proyecto, ejecutar <code>npx expo start</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Escanear el código QR con la cámara (iOS) o con Expo Go (Android)</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <span>Ver la app <strong>Hola Mundo</strong> corriendo en el móvil al instante</span>
+                </div>
+            </div>
+            <div class="cards" style="margin-top: 28px;">
+                <div class="card card--android">
+                    <div class="card-icon">📲</div>
+                    <h3>Android</h3>
+                    <p>Abrir Expo Go → Scan QR → la app se carga en segundos.</p>
+                </div>
+                <div class="card card--ios">
+                    <div class="card-icon">📱</div>
+                    <h3>iOS</h3>
+                    <p>Escanear el QR con la cámara del iPhone → abrir en Expo Go.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="wizard-footer">
@@ -732,7 +769,7 @@ body::after {
 
 <script>
 (function () {
-    const TOTAL = 6;
+    const TOTAL = 7;
     let current = 0;
 
     const slides = document.querySelectorAll(".slide");
