@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arquitectura Laravel + React Native</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f7fa;
+    margin:0;
+    padding:40px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:50px;
+    font-weight:bold;
+}
+
+.architecture{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:80px;
+}
+
+.column{
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+}
+
+.box{
+    width:250px;
+    padding:20px;
+    text-align:center;
+    border-radius:12px;
+    color:white;
+    font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.laravel{
+    background:#FF2D20;
+}
+
+.blade{
+    background:#3498db;
+}
+
+.api{
+    background:#8e44ad;
+}
+
+.android{
+    background:#27ae60;
+}
+
+.ios{
+    background:#2c3e50;
+}
+
+.postgres{
+    background:#336791;
+}
+
+.line{
+    width:100px;
+    height:4px;
+    background:#999;
+    position:relative;
+}
+
+.line:after{
+    content:"➜";
+    position:absolute;
+    right:-20px;
+    top:-12px;
+    font-size:22px;
+}
+
+.center{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">
+        Arquitectura Laravel + React Native
+    </div>
+
+    <div class="architecture">
+
+        <!-- DATABASE -->
+        <div class="column">
+
+            <div class="box postgres">
+                🐘 PostgreSQL
+            </div>
+
+        </div>
+
+        <!-- FLECHA -->
+        <div class="center">
+            <div class="line"></div>
+        </div>
+
+        <!-- BACKEND -->
+        <div class="column">
+
+            <div class="box laravel">
+                🚀 Laravel Backend
+            </div>
+
+            <div class="box api">
+                🔌 API REST Laravel
+            </div>
+
+        </div>
+
+        <!-- FLECHAS -->
+        <div class="center">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+
+        <!-- CLIENTES -->
+        <div class="column">
+
+            <div class="box blade">
+                🌐 Página Web<br>
+                Laravel Blade
+            </div>
+
+            <div class="box android">
+                🤖 Android<br>
+                APK
+            </div>
+
+            <div class="box ios">
+                🍎 iPhone<br>
+                IPA
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
