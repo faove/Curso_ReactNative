@@ -573,6 +573,62 @@ body::after {
     padding: 2px 6px;
     border-radius: 4px;
 }
+
+.install-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.qr-wrap {
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.qr-wrap img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.install-link-box {
+    max-width: 420px;
+    text-align: left;
+}
+
+.install-link-box p {
+    font-size: 17px;
+    color: rgba(232, 236, 244, 0.9);
+    margin-bottom: 20px;
+    max-width: none;
+}
+
+.install-link {
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #00d4ff;
+    text-decoration: none;
+    word-break: break-all;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    background: rgba(0, 212, 255, 0.08);
+    transition: all 0.25s ease;
+}
+
+.install-link:hover {
+    color: #fff;
+    background: rgba(0, 212, 255, 0.18);
+    border-color: rgba(0, 212, 255, 0.6);
+    transform: translateY(-2px);
+}
 </style>
 </head>
 <body>
@@ -588,7 +644,7 @@ body::after {
             <img src="imagenes/logo_small_elantar.png" alt="Elantar">
         </div>
         <div class="step-indicator">
-            <span class="step-label">Paso <span id="currentStep">1</span> de 7</span>
+            <span class="step-label">Paso <span id="currentStep">1</span> de 9</span>
             <div class="step-dot active" data-step="0"></div>
             <div class="step-dot" data-step="1"></div>
             <div class="step-dot" data-step="2"></div>
@@ -596,6 +652,8 @@ body::after {
             <div class="step-dot" data-step="4"></div>
             <div class="step-dot" data-step="5"></div>
             <div class="step-dot" data-step="6"></div>
+            <div class="step-dot" data-step="7"></div>
+            <div class="step-dot" data-step="8"></div>
         </div>
     </header>
 
@@ -756,6 +814,57 @@ body::after {
             </div>
         </section>
 
+        <!-- Paso 8: Compilar APK -->
+        <section class="slide" data-slide="7">
+            <h2>Compilar APK para Android</h2>
+            <p class="lead">Generamos un archivo APK instalable para distribuir la app sin depender de Expo Go.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Configurar <code>app.json</code> con el nombre de la app y el package de Android</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>Instalar EAS CLI: <code>npm install -g eas-cli</code> y ejecutar <code>eas build:configure</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Compilar el APK en la nube con <code>eas build -p android --profile preview</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <span>Compilar directamente<code>eas build -p android --profile preview --non-interactive</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">5</div>
+                    <span>Descargar el <strong>.apk</strong> e instalarlo directamente en dispositivos Android</span>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">Terminal</div>
+                <pre><span class="comment"># Compilar APK para Android</span>
+eas build -p android --profile preview
+
+<span class="comment"># El enlace de descarga aparece al finalizar el build</span></pre>
+            </div>
+        </section>
+
+        <!-- Paso 9: Instalar APK -->
+        <section class="slide" data-slide="8">
+            <h2>Instalar la app en Android</h2>
+            <div class="install-panel">
+                <div class="qr-wrap">
+                    <img src="imagenes/qr_android.png" alt="QR code to install HolaMundo APK">
+                </div>
+                <div class="install-link-box">
+                    <p>Open this link on your Android devices (or scan the QR code) to install the app:</p>
+                    <a class="install-link" href="https://expo.dev/accounts/faovenezuela/projects/HolaMundo/builds/ebacd2a7-06b1-4616-853f-e371b7b09f9d" target="_blank" rel="noopener noreferrer">
+                        https://expo.dev/accounts/faovenezuela/projects/HolaMundo/builds/ebacd2a7-06b1-4616-853f-e371b7b09f9d
+                    </a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="wizard-footer">
@@ -769,7 +878,7 @@ body::after {
 
 <script>
 (function () {
-    const TOTAL = 7;
+    const TOTAL = 9;
     let current = 0;
 
     const slides = document.querySelectorAll(".slide");
