@@ -148,6 +148,8 @@ body::after {
     align-items: center;
     justify-content: center;
     position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .slide {
@@ -389,24 +391,304 @@ body::after {
     box-shadow: 0 6px 28px rgba(255, 140, 0, 0.55);
 }
 
-.btn-next--final {
-    background: linear-gradient(135deg, #00d4ff, #a855f7);
-    color: #fff;
-    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.35);
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-next--final:hover {
-    box-shadow: 0 6px 28px rgba(0, 212, 255, 0.5);
-    transform: translateY(-2px);
-}
-
 .hint {
     font-size: 12px;
     color: rgba(232, 236, 244, 0.35);
     text-align: center;
     margin-top: 12px;
+}
+
+.slide--wide {
+    max-width: 1200px;
+}
+
+.architecture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 8px;
+}
+
+.arch-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.arch-box {
+    width: 220px;
+    padding: 18px 16px;
+    text-align: center;
+    border-radius: 14px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-box--laravel {
+    background: linear-gradient(135deg, rgba(255, 45, 32, 0.85), rgba(200, 30, 20, 0.75));
+    box-shadow: 0 8px 32px rgba(255, 45, 32, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-box--blade {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.75), rgba(6, 182, 212, 0.65));
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-box--api {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.8), rgba(124, 58, 237, 0.7));
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-box--android {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.8), rgba(16, 185, 129, 0.7));
+    box-shadow: 0 8px 32px rgba(52, 211, 153, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-box--ios {
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.75), rgba(71, 85, 105, 0.8));
+    box-shadow: 0 8px 32px rgba(148, 163, 184, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-box--postgres {
+    background: linear-gradient(135deg, rgba(51, 103, 145, 0.85), rgba(30, 64, 120, 0.75));
+    box-shadow: 0 8px 32px rgba(51, 103, 145, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.arch-line {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00d4ff, #a855f7);
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
+}
+
+.arch-line::after {
+    content: "➜";
+    position: absolute;
+    right: -20px;
+    top: -13px;
+    font-size: 20px;
+    color: #00d4ff;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+}
+
+.arch-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.code-block {
+    margin-top: 28px;
+    text-align: left;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.code-block-header {
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(232, 236, 244, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 20px;
+    font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a5f3fc;
+    overflow-x: auto;
+}
+
+.code-block .comment { color: rgba(232, 236, 244, 0.45); }
+.code-block .keyword { color: #c084fc; }
+.code-block .string { color: #86efac; }
+.code-block .tag { color: #f472b6; }
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #050810;
+    background: linear-gradient(135deg, #ff8c00, #ffd060);
+}
+
+.step-item span {
+    font-size: 15px;
+    color: rgba(232, 236, 244, 0.78);
+    line-height: 1.5;
+}
+
+.step-item code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 13px;
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.install-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.qr-wrap {
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.qr-wrap img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.install-link-box {
+    max-width: 420px;
+    text-align: left;
+}
+
+.install-link-box p {
+    font-size: 17px;
+    color: rgba(232, 236, 244, 0.9);
+    margin-bottom: 20px;
+    max-width: none;
+}
+
+.install-link {
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #00d4ff;
+    text-decoration: none;
+    word-break: break-all;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    background: rgba(0, 212, 255, 0.08);
+    transition: all 0.25s ease;
+}
+
+.install-link:hover {
+    color: #fff;
+    background: rgba(0, 212, 255, 0.18);
+    border-color: rgba(0, 212, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.slide--closing {
+    max-width: 820px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 56px;
+}
+
+.closing-quote {
+    font-size: clamp(22px, 3.2vw, 34px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    margin: 0;
+    max-width: 680px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffd060 35%, #00d4ff 70%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.closing-tagline {
+    margin-top: 20px;
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: rgba(232, 236, 244, 0.55);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.closing-author {
+    margin-top: 40px;
+    font-size: 17px;
+    font-weight: 600;
+    color: rgba(232, 236, 244, 0.75);
+    letter-spacing: 0.02em;
+}
+
+.closing-author::before {
+    content: "— ";
+    color: rgba(255, 140, 0, 0.8);
+}
+
+.closing-brand {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: flex-end;
+}
+
+.closing-brand img {
+    height: 32px;
+    width: auto;
+    opacity: 0.75;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
 }
 </style>
 </head>
@@ -423,11 +705,18 @@ body::after {
             <img src="imagenes/logo_small_elantar.png" alt="Elantar">
         </div>
         <div class="step-indicator">
-            <span class="step-label">Paso <span id="currentStep">1</span> de 4</span>
+            <span class="step-label">Paso <span id="currentStep">1</span> de 11</span>
             <div class="step-dot active" data-step="0"></div>
             <div class="step-dot" data-step="1"></div>
             <div class="step-dot" data-step="2"></div>
             <div class="step-dot" data-step="3"></div>
+            <div class="step-dot" data-step="4"></div>
+            <div class="step-dot" data-step="5"></div>
+            <div class="step-dot" data-step="6"></div>
+            <div class="step-dot" data-step="7"></div>
+            <div class="step-dot" data-step="8"></div>
+            <div class="step-dot" data-step="9"></div>
+            <div class="step-dot" data-step="10"></div>
         </div>
     </header>
 
@@ -490,7 +779,194 @@ body::after {
                 <div class="tech-pill tech-pill--laravel">🚀 Laravel + API REST</div>
                 <div class="tech-pill tech-pill--rn">⚡ React Native</div>
             </div>
-            <p style="margin-top: 32px;">Una arquitectura clara, escalable y mantenible. A continuación veremos cómo encaja cada pieza.</p>
+            <p style="margin-top: 32px;">Una arquitectura clara, escalable y mantenible.</p>
+        </section>
+
+        <!-- Paso 5: Arquitectura -->
+        <section class="slide slide--wide" data-slide="4">
+            <h2>Arquitectura Laravel + React Native</h2>
+            <div class="architecture">
+                <div class="arch-column">
+                    <div class="arch-box arch-box--postgres">🐘 PostgreSQL</div>
+                </div>
+                <div class="arch-center">
+                    <div class="arch-line"></div>
+                </div>
+                <div class="arch-column">
+                    <div class="arch-box arch-box--laravel">🚀 Laravel Backend</div>
+                    <div class="arch-box arch-box--api">🔌 API REST Laravel</div>
+                </div>
+                <div class="arch-center">
+                    <div class="arch-line"></div>
+                    <div class="arch-line"></div>
+                    <div class="arch-line"></div>
+                </div>
+                <div class="arch-column">
+                    <div class="arch-box arch-box--blade">🌐 Página Web<br>Laravel Blade</div>
+                    <div class="arch-box arch-box--android">🤖 Android<br>APK</div>
+                    <div class="arch-box arch-box--ios">🍎 iPhone<br>IPA</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 6: Hola Mundo -->
+        <section class="slide" data-slide="5">
+            <h2>Crear una app Hola Mundo</h2>
+            <p class="lead">El primer paso práctico: una app React Native que muestra un saludo en pantalla.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Crear el proyecto con <code>npx create-expo-app HolaMundo --template blank</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>Abrir <code>App.js</code> y escribir el componente principal</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Personalizar el texto y los estilos en <code>App.js</code></span>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">App.js</div>
+                <pre><span class="keyword">import</span> { Text, View, StyleSheet } <span class="keyword">from</span> <span class="string">'react-native'</span>;
+
+<span class="keyword">export default function</span> App() {
+  <span class="keyword">return</span> (
+    <span class="tag">&lt;View</span> style={styles.container}<span class="tag">&gt;</span>
+      <span class="tag">&lt;Text</span> style={styles.title}<span class="tag">&gt;</span>¡Hola Mundo desde Elantar!<span class="tag">&lt;/Text&gt;</span>
+    <span class="tag">&lt;/View&gt;</span>
+  );
+}</pre>
+            </div>
+        </section>
+
+        <!-- Paso 7: Expo Go -->
+        <section class="slide" data-slide="6">
+            <h2>Ejecutarla en Expo Go</h2>
+            <p class="lead">Probamos la app en un dispositivo real sin compilar: Expo Go actúa como contenedor de desarrollo.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Instalar <strong>Expo Go</strong> desde Google Play (Android) o App Store (iOS)</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>En la terminal del proyecto, ejecutar <code>npx expo start</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Escanear el código QR con la cámara (iOS) o con Expo Go (Android)</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <span>Ver la app <strong>Hola Mundo</strong> corriendo en el móvil al instante</span>
+                </div>
+            </div>
+            <div class="cards" style="margin-top: 28px;">
+                <div class="card card--android">
+                    <div class="card-icon">📲</div>
+                    <h3>Android</h3>
+                    <p>Abrir Expo Go → Scan QR → la app se carga en segundos.</p>
+                </div>
+                <div class="card card--ios">
+                    <div class="card-icon">📱</div>
+                    <h3>iOS</h3>
+                    <p>Escanear el QR con la cámara del iPhone → abrir en Expo Go.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 8: Compilar APK -->
+        <section class="slide" data-slide="7">
+            <h2>Compilar APK para Android</h2>
+            <p class="lead">Generamos un archivo APK instalable para distribuir la app sin depender de Expo Go.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Configurar <code>app.json</code> con el nombre de la app y el package de Android</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>Instalar EAS CLI: <code>npm install -g eas-cli</code> y ejecutar <code>eas build:configure</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Compilar el APK en la nube con <code>eas build -p android --profile preview</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <span>Compilar directamente<code>eas build -p android --profile preview --non-interactive</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">5</div>
+                    <span>Descargar el <strong>.apk</strong> e instalarlo directamente en dispositivos Android</span>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">Terminal</div>
+                <pre><span class="comment"># Compilar APK para Android</span>
+eas build -p android --profile preview
+
+<span class="comment"># El enlace de descarga aparece al finalizar el build</span></pre>
+            </div>
+        </section>
+
+        <!-- Paso 9: Instalar APK -->
+        <section class="slide" data-slide="8">
+            <h2>Instalar la app en Android</h2>
+            <div class="install-panel">
+                <div class="qr-wrap">
+                    <img src="imagenes/qr_android.png" alt="QR code to install HolaMundo APK">
+                </div>
+                <div class="install-link-box">
+                    <p>Open this link on your Android devices (or scan the QR code) to install the app:</p>
+                    <a class="install-link" href="https://expo.dev/accounts/faovenezuela/projects/HolaMundo/builds/ebacd2a7-06b1-4616-853f-e371b7b09f9d" target="_blank" rel="noopener noreferrer">
+                        https://expo.dev/accounts/faovenezuela/projects/HolaMundo/builds/ebacd2a7-06b1-4616-853f-e371b7b09f9d
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paso 10: Compilar IPA iOS -->
+        <section class="slide" data-slide="9">
+            <h2>Compilar IPA para iOS</h2>
+            <p class="lead">Requiere cuenta Apple Developer.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Tener una cuenta activa en el <strong>Apple Developer Program</strong> (99 USD/año)</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>Configurar certificados y provisioning en <code>eas.json</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Ejecutar <code>eas build -p ios</code> para compilar en la nube</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <span>Genera archivo <strong>IPA</strong> para TestFlight / App Store</span>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">Terminal</div>
+                <pre><span class="comment"># Compilar IPA para iOS</span>
+eas build -p ios
+
+<span class="comment"># Genera archivo IPA para TestFlight / App Store</span></pre>
+            </div>
+        </section>
+
+        <!-- Paso 11: Cierre -->
+        <section class="slide slide--closing" data-slide="10">
+            <p class="closing-quote">"La innovación no es adivinar el futuro — es escribirlo hoy, una app a la vez, hasta que Elantar viva en cada bolsillo del mundo."</p>
+            <p class="closing-tagline">El futuro es móvil · El futuro es Elantar</p>
+            <p class="closing-author">Francisco Alvarez Ortiz</p>
+            <div class="closing-brand">
+                <img src="imagenes/logo_grande_elantar.png" alt="Elantar">
+            </div>
         </section>
 
     </main>
@@ -506,7 +982,7 @@ body::after {
 
 <script>
 (function () {
-    const TOTAL = 4;
+    const TOTAL = 11;
     let current = 0;
 
     const slides = document.querySelectorAll(".slide");
@@ -530,19 +1006,14 @@ body::after {
 
         stepLabel.textContent = current + 1;
         btnPrev.disabled = current === 0;
-
-        var isLast = current === TOTAL - 1;
-        btnNext.textContent = isLast ? "Ver arquitectura →" : "Siguiente";
-        btnNext.classList.toggle("btn-next--final", isLast);
+        btnNext.disabled = current === TOTAL - 1;
     }
 
     function goNext() {
-        if (current === TOTAL - 1) {
-            window.location.href = "preview.html";
-            return;
+        if (current < TOTAL - 1) {
+            current++;
+            render();
         }
-        current++;
-        render();
     }
 
     function goPrev() {
