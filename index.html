@@ -644,7 +644,7 @@ body::after {
             <img src="imagenes/logo_small_elantar.png" alt="Elantar">
         </div>
         <div class="step-indicator">
-            <span class="step-label">Paso <span id="currentStep">1</span> de 9</span>
+            <span class="step-label">Paso <span id="currentStep">1</span> de 10</span>
             <div class="step-dot active" data-step="0"></div>
             <div class="step-dot" data-step="1"></div>
             <div class="step-dot" data-step="2"></div>
@@ -654,6 +654,7 @@ body::after {
             <div class="step-dot" data-step="6"></div>
             <div class="step-dot" data-step="7"></div>
             <div class="step-dot" data-step="8"></div>
+            <div class="step-dot" data-step="9"></div>
         </div>
     </header>
 
@@ -865,6 +866,37 @@ eas build -p android --profile preview
             </div>
         </section>
 
+        <!-- Paso 10: Compilar IPA iOS -->
+        <section class="slide" data-slide="9">
+            <h2>Compilar IPA para iOS</h2>
+            <p class="lead">Requiere cuenta Apple Developer.</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <span>Tener una cuenta activa en el <strong>Apple Developer Program</strong> (99 USD/año)</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <span>Configurar certificados y provisioning en <code>eas.json</code></span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <span>Ejecutar <code>eas build -p ios</code> para compilar en la nube</span>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <span>Genera archivo <strong>IPA</strong> para TestFlight / App Store</span>
+                </div>
+            </div>
+            <div class="code-block">
+                <div class="code-block-header">Terminal</div>
+                <pre><span class="comment"># Compilar IPA para iOS</span>
+eas build -p ios
+
+<span class="comment"># Genera archivo IPA para TestFlight / App Store</span></pre>
+            </div>
+        </section>
+
     </main>
 
     <footer class="wizard-footer">
@@ -878,7 +910,7 @@ eas build -p android --profile preview
 
 <script>
 (function () {
-    const TOTAL = 9;
+    const TOTAL = 10;
     let current = 0;
 
     const slides = document.querySelectorAll(".slide");
