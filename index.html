@@ -629,6 +629,67 @@ body::after {
     border-color: rgba(0, 212, 255, 0.6);
     transform: translateY(-2px);
 }
+
+.slide--closing {
+    max-width: 820px;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 56px;
+}
+
+.closing-quote {
+    font-size: clamp(22px, 3.2vw, 34px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    margin: 0;
+    max-width: 680px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffd060 35%, #00d4ff 70%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.closing-tagline {
+    margin-top: 20px;
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: rgba(232, 236, 244, 0.55);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.closing-author {
+    margin-top: 40px;
+    font-size: 17px;
+    font-weight: 600;
+    color: rgba(232, 236, 244, 0.75);
+    letter-spacing: 0.02em;
+}
+
+.closing-author::before {
+    content: "— ";
+    color: rgba(255, 140, 0, 0.8);
+}
+
+.closing-brand {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: flex-end;
+}
+
+.closing-brand img {
+    height: 32px;
+    width: auto;
+    opacity: 0.75;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
 </style>
 </head>
 <body>
@@ -644,7 +705,7 @@ body::after {
             <img src="imagenes/logo_small_elantar.png" alt="Elantar">
         </div>
         <div class="step-indicator">
-            <span class="step-label">Paso <span id="currentStep">1</span> de 10</span>
+            <span class="step-label">Paso <span id="currentStep">1</span> de 11</span>
             <div class="step-dot active" data-step="0"></div>
             <div class="step-dot" data-step="1"></div>
             <div class="step-dot" data-step="2"></div>
@@ -655,6 +716,7 @@ body::after {
             <div class="step-dot" data-step="7"></div>
             <div class="step-dot" data-step="8"></div>
             <div class="step-dot" data-step="9"></div>
+            <div class="step-dot" data-step="10"></div>
         </div>
     </header>
 
@@ -897,6 +959,16 @@ eas build -p ios
             </div>
         </section>
 
+        <!-- Paso 11: Cierre -->
+        <section class="slide slide--closing" data-slide="10">
+            <p class="closing-quote">"La innovación no es adivinar el futuro — es escribirlo hoy, una app a la vez, hasta que Elantar viva en cada bolsillo del mundo."</p>
+            <p class="closing-tagline">El futuro es móvil · El futuro es Elantar</p>
+            <p class="closing-author">Francisco Alvarez Ortiz</p>
+            <div class="closing-brand">
+                <img src="imagenes/logo_grande_elantar.png" alt="Elantar">
+            </div>
+        </section>
+
     </main>
 
     <footer class="wizard-footer">
@@ -910,7 +982,7 @@ eas build -p ios
 
 <script>
 (function () {
-    const TOTAL = 10;
+    const TOTAL = 11;
     let current = 0;
 
     const slides = document.querySelectorAll(".slide");
