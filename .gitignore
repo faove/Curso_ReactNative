@@ -1,0 +1,10 @@
+# Large media files (exceed GitHub 100MB limit)
+Video/
+
+# Dependencies
+node_modules/
+
+# OS / editor
+.DS_Store
+.~lock.*
+*.log
